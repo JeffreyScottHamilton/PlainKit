@@ -50,7 +50,7 @@ test.describe('image engine: Compress and Convert', () => {
     page.on('filechooser', () => choosers++);
     await article.getByRole('button', { name: /Use in/ }).first().click();
     await page.getByRole('menuitem', { name: /Convert/ }).click();
-    await expect(page).toHaveURL(/\/tools\/convert$/);
+    await expect(page).toHaveURL(/\/tools\/convert(\?view=\w+)?$/);
     await expect(page.getByRole('button', { name: 'Preview photo-compressed.webp' })).toBeVisible();
     expect(downloads).toBe(0);
     expect(choosers).toBe(0);

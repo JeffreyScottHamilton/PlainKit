@@ -2,6 +2,7 @@ import { TOOLS } from './tools';
 import type { NetworkMode, ToolDef } from './types';
 
 export { TOOLS, TOOL_GROUPS, HOME_DIRECTORY } from './tools';
+export { NAV, NAV_ITEMS, activeNavItem, filterNav, type NavItem, type NavSection, type FileInfo } from './nav';
 export type { ToolDef, NetworkMode, Maturity } from './types';
 
 const byId = new Map(TOOLS.map((t) => [t.id, t]));

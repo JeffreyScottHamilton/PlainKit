@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { DropZone } from '@/components/DropZone';
+import { setNavFile } from './navFilter';
 import { HOME_DIRECTORY, TOOLS, getTool, type ToolDef } from '@/registry';
 import { BRAND } from './brand';
 import { usePrefs } from './prefs';
@@ -31,7 +32,7 @@ export function Home() {
         <p>{BRAND.tagline}</p>
       </header>
 
-      <DropZone />
+      <DropZone onAdded={(added) => added[0] && setNavFile({ name: added[0].name, mime: added[0].mime })} />
 
       {favs.length > 0 && (
         <section aria-labelledby="home-fav">

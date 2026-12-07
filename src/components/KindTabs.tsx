@@ -4,6 +4,7 @@ import { useToolInputs } from '@/session/store';
 import { useToolState } from '@/session/toolState';
 import type { SessionAsset } from '@/session/types';
 import { docKind } from '@/engines/docs/kinds';
+import { useViewParam } from './useViewParam';
 
 export type Kind<K extends string> = { id: K; label: string; match: (a: SessionAsset) => boolean };
 
@@ -32,6 +33,7 @@ export function useKindTabs<K extends string>(toolId: string, kinds: Kind<K>[]):
     seen.current = inputs.length;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [inputs.length]);
+  useViewParam(st.kind, (kind) => set({ kind }), kinds.map((k) => k.id));
   const tabs = <Segmented label="File type" value={st.kind} options={kinds.map((k) => ({ value: k.id, label: k.label }))} onChange={(kind) => set({ kind })} />;
   return { kind: st.kind, tabs: <div style={{ maxWidth: 560 }}>{tabs}</div> };
 }

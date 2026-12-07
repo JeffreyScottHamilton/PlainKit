@@ -6,6 +6,7 @@ import { ToolError } from '@/lib/errors';
 import { outputName } from '@/lib/format';
 import { addGenerated } from '@/session/store';
 import { useToolState } from '@/session/toolState';
+import { useViewParam } from '@/components/useViewParam';
 import { colorWarnings, parseHex, readBack } from '@/engines/qr/check';
 import { contentProblem, payloadFor, type Content } from '@/engines/qr/payload';
 import { logoLayout, makeMatrix, renderPixels, svgFor, type Ecc, type QrMatrix, type Rgb } from '@/engines/qr/render';
@@ -41,6 +42,7 @@ type State = {
   number: string;
   smsBody: string;
 };
+const MODES: Mode[] = ['make', 'scan'];
 const MODE_OPTIONS: { value: Mode; label: string }[] = [
   { value: 'make', label: 'Make' },
   { value: 'scan', label: 'Scan' },
@@ -130,6 +132,7 @@ function buildModel(s: State): Model {
 
 export default function Tool() {
   const [s, setS] = useToolState<State>('qr-code', INITIAL);
+  useViewParam(s.mode, (mode) => setS({ mode }), MODES);
   const model = useMemo(() => buildModel(s), [s]);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [logoBm, setLogoBm] = useState<{ src: Blob; bm: ImageBitmap } | null>(null);

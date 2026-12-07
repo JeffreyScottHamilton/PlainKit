@@ -29,7 +29,7 @@ test('QR Scan: a URL code is shown with its host, nothing opens, and the passwor
   await expect(open).toHaveAttribute('rel', 'noopener noreferrer');
   await expect(open).toHaveAttribute('target', '_blank');
   expect(contexts.pages()).toHaveLength(1);
-  await expect(page).toHaveURL(/\/tools\/qr-code$/);
+  await expect(page).toHaveURL(/\/tools\/qr-code(\?view=\w+)?$/);
 
   // Wi-Fi code: SSID shown, password hidden until the user asks for it.
   await main(page).getByRole('button', { name: 'Scan another' }).click();
@@ -39,5 +39,5 @@ test('QR Scan: a URL code is shown with its host, nothing opens, and the passwor
   await main(page).getByRole('button', { name: 'Show password' }).click();
   await expect(main(page).getByText(WIFI_PASSWORD)).toBeVisible();
   await expect(main(page).getByRole('button', { name: 'Copy password' })).toBeVisible();
-  await expect(page).toHaveURL(/\/tools\/qr-code$/);
+  await expect(page).toHaveURL(/\/tools\/qr-code(\?view=\w+)?$/);
 });

@@ -74,9 +74,9 @@ test('keep awake: with permission it holds a real lock, survives leaving the too
   await main(page).getByRole('button', { name: 'Keep screen awake' }).click();
   await expect(main(page).locator('.ka-state')).toHaveText('Active');
   // The lock belongs to the app, not the page component: going to another tool and back keeps it.
-  await page.getByRole('navigation', { name: 'Tools' }).getByRole('link', { name: 'QR code' }).click();
+  await page.getByRole('navigation', { name: 'Tools' }).getByRole('link', { name: 'Make a QR code' }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'QR code' })).toBeVisible();
-  await page.getByRole('navigation', { name: 'Tools' }).getByRole('link', { name: 'Keep awake' }).click();
+  await page.getByRole('navigation', { name: 'Tools' }).getByRole('link', { name: 'Keep screen awake' }).click();
   await expect(main(page).locator('.ka-state')).toHaveText('Active');
   await main(page).getByRole('button', { name: 'Stop' }).click();
   await expect(main(page).locator('.ka-state')).toHaveText('Released');
