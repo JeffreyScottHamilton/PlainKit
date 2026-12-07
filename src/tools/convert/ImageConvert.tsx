@@ -256,7 +256,7 @@ export function ImageConvert({ tabs }: { tabs?: ReactNode }) {
 
       <section aria-labelledby="conv-matrix" className="conv-matrix">
         <h2 id="conv-matrix">Supported conversions</h2>
-        <div className="conv-table-wrap">
+        <div className="conv-table-wrap" tabIndex={0} role="region" aria-label="Supported conversions table">
           <table className="conv-table">
             <caption className="sr-only">Input formats and the output formats each can convert to</caption>
             <thead>
